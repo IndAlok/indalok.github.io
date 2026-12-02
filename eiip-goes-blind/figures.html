@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run figures, ROC curves and heatmaps from When EIIP Goes Blind.">
+  <title>Research figures · When EIIP Goes Blind</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="wordmark" href="index.html">When EIIP Goes Blind</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#findings">Findings</a><a href="index.html#methods">Methods</a><a href="figures.html" aria-current="page">Figures</a><a href="index.html#materials">Report &amp; team</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="gallery-heading">
+    <div class="wrap">
+      <p class="eyebrow">Group No. 06</p>
+      <h1>Research figures</h1>
+      <p class="intro">Pipeline figures and companion plots from the completed runs. Select a figure to open the full-size image.</p>
+      <nav class="gallery-jump" aria-label="Jump to a run">
+        <a href="#synthetic">Synthetic MVP</a>
+        <a href="#epel-linear">EPEL MVP · linear fit</a>
+        <a href="#epel-forest">EPEL MVP · forest fit</a>
+        <a href="#ablation">EPEL full ablation · linear fit</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap">
+    <section class="gallery-section" id="synthetic">
+      <h2>Synthetic MVP</h2>
+      <p class="run">Run 8a3cdec2710e</p>
+      <h3>Pipeline figures</h3>
+      <div class="figure-grid">
+      <figure>
+        <a href="assets/figures/synthetic-F1_delta_v.png" aria-label="Open full-size figure: F1 · How far each base change moves the encoding"><img src="assets/figures/synthetic-F1_delta_v.png" alt="F1 · How far each base change moves the encoding" width="1500" height="630" loading="lazy"></a>
+        <figcaption><strong>F1 · How far each base change moves the encoding</strong><span>C to T and T to C have the smallest EIIP change. Voss and Z-curve still distinguish the two bases.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/synthetic-F2_per_class_auprc.png" aria-label="Open full-size figure: F2 · AUPRC by substitution class"><img src="assets/figures/synthetic-F2_per_class_auprc.png" alt="F2 · AUPRC by substitution class" width="1650" height="675" loading="lazy"></a>
+        <figcaption><strong>F2 · AUPRC by substitution class</strong><span>Compare bars within each class. The dashed line marks the positive fraction and error bars show gene-bootstrap intervals where available.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/synthetic-F3_roc_pr.png" aria-label="Open full-size figure: F3 · Overall ROC and precision-recall curves"><img src="assets/figures/synthetic-F3_roc_pr.png" alt="F3 · Overall ROC and precision-recall curves" width="1500" height="675" loading="lazy"></a>
+        <figcaption><strong>F3 · Overall ROC and precision-recall curves</strong><span>ROC shows how many positives are found at each false-positive rate. Precision-recall shows how precision changes as more positives are recovered.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/synthetic-F4_workflow.png" aria-label="Open full-size figure: F4 · Evaluation workflow"><img src="assets/figures/synthetic-F4_workflow.png" alt="F4 · Evaluation workflow" width="1800" height="480" loading="lazy"></a>
+        <figcaption><strong>F4 · Evaluation workflow</strong><span>The split and leakage audit precede the label lock. Held-out rankings feed the metrics, intervals and verdict.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/synthetic-F5_reliability.png" aria-label="Open full-size figure: F5 · Reliability of the scores"><img src="assets/figures/synthetic-F5_reliability.png" alt="F5 · Reliability of the scores" width="720" height="675" loading="lazy"></a>
+        <figcaption><strong>F5 · Reliability of the scores</strong><span>Each point compares mean score with observed positive fraction in a bin. The diagonal marks perfect agreement.</span></figcaption>
+      </figure>
+      </div>
+      <h3>Linear fit companion plots</h3>
+      <div class="figure-grid">
+      <figure>
+        <a href="assets/figures/synthetic-companion-synthetic-lr-slice-heatmap.png" aria-label="Open full-size figure: AUPRC heatmap by evaluation slice"><img src="assets/figures/synthetic-companion-synthetic-lr-slice-heatmap.png" alt="AUPRC heatmap by evaluation slice" width="1400" height="857" loading="lazy"></a>
+        <figcaption><strong>AUPRC heatmap by evaluation slice</strong><span>Each cell gives held-out S3 AUPRC at 101 bp for one arm and evaluation slice. S_voss led overall at 0.855.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/synthetic-companion-synthetic-lr-class-heatmap.png" aria-label="Open full-size figure: AUPRC heatmap by substitution class"><img src="assets/figures/synthetic-companion-synthetic-lr-class-heatmap.png" alt="AUPRC heatmap by substitution class" width="1400" height="857" loading="lazy"></a>
+        <figcaption><strong>AUPRC heatmap by substitution class</strong><span>Each cell gives held-out S3 AUPRC at 101 bp for one feature set and substitution class. Compare feature sets within each column because prevalence varies by class.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/synthetic-companion-synthetic-lr-split-roc.png" aria-label="Open full-size figure: ROC curves by split"><img src="assets/figures/synthetic-companion-synthetic-lr-split-roc.png" alt="ROC curves by split" width="1715" height="927" loading="lazy"></a>
+        <figcaption><strong>ROC curves by split</strong><span>ROC by split at 101 bp. The top row pools substitutions. The bottom row isolates C&gt;T. The pooled Voss spectral AUROC by split was S1 0.851, S2 0.856, S3 0.849.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/synthetic-companion-synthetic-lr-class-roc.png" aria-label="Open full-size figure: ROC curves by substitution class"><img src="assets/figures/synthetic-companion-synthetic-lr-class-roc.png" alt="ROC curves by substitution class" width="1715" height="927" loading="lazy"></a>
+        <figcaption><strong>ROC curves by substitution class</strong><span>S3 ROC by SBS-6 class at 101 bp. Each panel gives the class sample size. The Voss spectral arm reached AUROC 0.837 on C&gt;G, its highest class score, and 0.799 on C&gt;T.</span></figcaption>
+      </figure>
+      </div>
+      <h3>Forest fit companion plots</h3>
+      <div class="figure-grid">
+      <figure>
+        <a href="assets/figures/synthetic-companion-synthetic-rf-slice-heatmap.png" aria-label="Open full-size figure: AUPRC heatmap by evaluation slice"><img src="assets/figures/synthetic-companion-synthetic-rf-slice-heatmap.png" alt="AUPRC heatmap by evaluation slice" width="1400" height="857" loading="lazy"></a>
+        <figcaption><strong>AUPRC heatmap by evaluation slice</strong><span>Each cell gives held-out S3 AUPRC at 101 bp for one arm and evaluation slice. SB_voss led overall at 0.837.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/synthetic-companion-synthetic-rf-class-heatmap.png" aria-label="Open full-size figure: AUPRC heatmap by substitution class"><img src="assets/figures/synthetic-companion-synthetic-rf-class-heatmap.png" alt="AUPRC heatmap by substitution class" width="1400" height="857" loading="lazy"></a>
+        <figcaption><strong>AUPRC heatmap by substitution class</strong><span>Each cell gives held-out S3 AUPRC at 101 bp for one feature set and substitution class. Compare feature sets within each column because prevalence varies by class.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/synthetic-companion-synthetic-rf-split-roc.png" aria-label="Open full-size figure: ROC curves by split"><img src="assets/figures/synthetic-companion-synthetic-rf-split-roc.png" alt="ROC curves by split" width="1715" height="927" loading="lazy"></a>
+        <figcaption><strong>ROC curves by split</strong><span>ROC by split at 101 bp. The top row pools substitutions. The bottom row isolates C&gt;T. The pooled Voss spectral AUROC by split was S1 0.836, S2 0.843, S3 0.834.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/synthetic-companion-synthetic-rf-class-roc.png" aria-label="Open full-size figure: ROC curves by substitution class"><img src="assets/figures/synthetic-companion-synthetic-rf-class-roc.png" alt="ROC curves by substitution class" width="1715" height="927" loading="lazy"></a>
+        <figcaption><strong>ROC curves by substitution class</strong><span>S3 ROC by SBS-6 class at 101 bp. Each panel gives the class sample size. The Voss spectral arm reached AUROC 0.817 on C&gt;G, its highest class score, and 0.783 on C&gt;T.</span></figcaption>
+      </figure>
+      </div>
+    </section>
+    <section class="gallery-section" id="epel-linear">
+      <h2>EPEL MVP · linear fit</h2>
+      <p class="run">Run 82f7c13cd9d7</p>
+      <h3>Pipeline figures</h3>
+      <div class="figure-grid">
+      <figure>
+        <a href="assets/figures/synthetic-F1_delta_v.png" aria-label="Open full-size figure: F1 · How far each base change moves the encoding"><img src="assets/figures/synthetic-F1_delta_v.png" alt="F1 · How far each base change moves the encoding" width="1500" height="630" loading="lazy"></a>
+        <figcaption><strong>F1 · How far each base change moves the encoding</strong><span>C to T and T to C have the smallest EIIP change. Voss and Z-curve still distinguish the two bases.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/epel-linear-F2_per_class_auprc.png" aria-label="Open full-size figure: F2 · AUPRC by substitution class"><img src="assets/figures/epel-linear-F2_per_class_auprc.png" alt="F2 · AUPRC by substitution class" width="1650" height="675" loading="lazy"></a>
+        <figcaption><strong>F2 · AUPRC by substitution class</strong><span>Compare bars within each class. The dashed line marks the positive fraction and error bars show gene-bootstrap intervals where available.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/epel-linear-F3_roc_pr.png" aria-label="Open full-size figure: F3 · Overall ROC and precision-recall curves"><img src="assets/figures/epel-linear-F3_roc_pr.png" alt="F3 · Overall ROC and precision-recall curves" width="1500" height="675" loading="lazy"></a>
+        <figcaption><strong>F3 · Overall ROC and precision-recall curves</strong><span>ROC shows how many positives are found at each false-positive rate. Precision-recall shows how precision changes as more positives are recovered.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/synthetic-F4_workflow.png" aria-label="Open full-size figure: F4 · Evaluation workflow"><img src="assets/figures/synthetic-F4_workflow.png" alt="F4 · Evaluation workflow" width="1800" height="480" loading="lazy"></a>
+        <figcaption><strong>F4 · Evaluation workflow</strong><span>The split and leakage audit precede the label lock. Held-out rankings feed the metrics, intervals and verdict.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/epel-linear-F5_reliability.png" aria-label="Open full-size figure: F5 · Reliability of the scores"><img src="assets/figures/epel-linear-F5_reliability.png" alt="F5 · Reliability of the scores" width="720" height="675" loading="lazy"></a>
+        <figcaption><strong>F5 · Reliability of the scores</strong><span>Each point compares mean score with observed positive fraction in a bin. The diagonal marks perfect agreement.</span></figcaption>
+      </figure>
+      </div>
+      <h3>Companion plots</h3>
+      <div class="figure-grid">
+      <figure>
+        <a href="assets/figures/epel-linear-companion-epel-logistic-slice-heatmap.png" aria-label="Open full-size figure: AUPRC heatmap by evaluation slice"><img src="assets/figures/epel-linear-companion-epel-logistic-slice-heatmap.png" alt="AUPRC heatmap by evaluation slice" width="1400" height="857" loading="lazy"></a>
+        <figcaption><strong>AUPRC heatmap by evaluation slice</strong><span>Each cell gives held-out S3 AUPRC at 101 bp for one arm and evaluation slice. C_sbs96 led overall at 0.654.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/epel-linear-companion-epel-logistic-class-heatmap.png" aria-label="Open full-size figure: AUPRC heatmap by substitution class"><img src="assets/figures/epel-linear-companion-epel-logistic-class-heatmap.png" alt="AUPRC heatmap by substitution class" width="1400" height="857" loading="lazy"></a>
+        <figcaption><strong>AUPRC heatmap by substitution class</strong><span>Each cell gives held-out S3 AUPRC at 101 bp for one feature set and substitution class. Compare feature sets within each column because prevalence varies by class.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/epel-linear-companion-epel-logistic-split-roc.png" aria-label="Open full-size figure: ROC curves by split"><img src="assets/figures/epel-linear-companion-epel-logistic-split-roc.png" alt="ROC curves by split" width="1715" height="927" loading="lazy"></a>
+        <figcaption><strong>ROC curves by split</strong><span>ROC by split at 101 bp. The top row pools substitutions. The bottom row isolates C&gt;T. The pooled Voss spectral AUROC by split was S1 0.565, S2 0.550, S3 0.565.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/epel-linear-companion-epel-logistic-class-roc.png" aria-label="Open full-size figure: ROC curves by substitution class"><img src="assets/figures/epel-linear-companion-epel-logistic-class-roc.png" alt="ROC curves by substitution class" width="1715" height="927" loading="lazy"></a>
+        <figcaption><strong>ROC curves by substitution class</strong><span>S3 ROC by SBS-6 class at 101 bp. Each panel gives the class sample size. The Voss spectral arm reached AUROC 0.600 on T&gt;C, its highest class score, and 0.507 on C&gt;T.</span></figcaption>
+      </figure>
+      </div>
+    </section>
+    <section class="gallery-section" id="epel-forest">
+      <h2>EPEL MVP · forest fit</h2>
+      <p class="run">Run 884c45e9804b</p>
+      <h3>Pipeline figures</h3>
+      <div class="figure-grid">
+      <figure>
+        <a href="assets/figures/synthetic-F1_delta_v.png" aria-label="Open full-size figure: F1 · How far each base change moves the encoding"><img src="assets/figures/synthetic-F1_delta_v.png" alt="F1 · How far each base change moves the encoding" width="1500" height="630" loading="lazy"></a>
+        <figcaption><strong>F1 · How far each base change moves the encoding</strong><span>C to T and T to C have the smallest EIIP change. Voss and Z-curve still distinguish the two bases.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/epel-forest-F2_per_class_auprc.png" aria-label="Open full-size figure: F2 · AUPRC by substitution class"><img src="assets/figures/epel-forest-F2_per_class_auprc.png" alt="F2 · AUPRC by substitution class" width="1650" height="675" loading="lazy"></a>
+        <figcaption><strong>F2 · AUPRC by substitution class</strong><span>Compare bars within each class. The dashed line marks the positive fraction and error bars show gene-bootstrap intervals where available.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/epel-forest-F3_roc_pr.png" aria-label="Open full-size figure: F3 · Overall ROC and precision-recall curves"><img src="assets/figures/epel-forest-F3_roc_pr.png" alt="F3 · Overall ROC and precision-recall curves" width="1500" height="675" loading="lazy"></a>
+        <figcaption><strong>F3 · Overall ROC and precision-recall curves</strong><span>ROC shows how many positives are found at each false-positive rate. Precision-recall shows how precision changes as more positives are recovered.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/synthetic-F4_workflow.png" aria-label="Open full-size figure: F4 · Evaluation workflow"><img src="assets/figures/synthetic-F4_workflow.png" alt="F4 · Evaluation workflow" width="1800" height="480" loading="lazy"></a>
+        <figcaption><strong>F4 · Evaluation workflow</strong><span>The split and leakage audit precede the label lock. Held-out rankings feed the metrics, intervals and verdict.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/epel-forest-F5_reliability.png" aria-label="Open full-size figure: F5 · Reliability of the scores"><img src="assets/figures/epel-forest-F5_reliability.png" alt="F5 · Reliability of the scores" width="720" height="675" loading="lazy"></a>
+        <figcaption><strong>F5 · Reliability of the scores</strong><span>Each point compares mean score with observed positive fraction in a bin. The diagonal marks perfect agreement.</span></figcaption>
+      </figure>
+      </div>
+      <h3>Companion plots</h3>
+      <div class="figure-grid">
+      <figure>
+        <a href="assets/figures/epel-forest-companion-epel-forest-slice-heatmap.png" aria-label="Open full-size figure: AUPRC heatmap by evaluation slice"><img src="assets/figures/epel-forest-companion-epel-forest-slice-heatmap.png" alt="AUPRC heatmap by evaluation slice" width="1400" height="857" loading="lazy"></a>
+        <figcaption><strong>AUPRC heatmap by evaluation slice</strong><span>Each cell gives held-out S3 AUPRC at 101 bp for one arm and evaluation slice. SB_voss led overall at 0.654.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/epel-forest-companion-epel-forest-class-heatmap.png" aria-label="Open full-size figure: AUPRC heatmap by substitution class"><img src="assets/figures/epel-forest-companion-epel-forest-class-heatmap.png" alt="AUPRC heatmap by substitution class" width="1400" height="857" loading="lazy"></a>
+        <figcaption><strong>AUPRC heatmap by substitution class</strong><span>Each cell gives held-out S3 AUPRC at 101 bp for one feature set and substitution class. Compare feature sets within each column because prevalence varies by class.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/epel-forest-companion-epel-forest-split-roc.png" aria-label="Open full-size figure: ROC curves by split"><img src="assets/figures/epel-forest-companion-epel-forest-split-roc.png" alt="ROC curves by split" width="1715" height="927" loading="lazy"></a>
+        <figcaption><strong>ROC curves by split</strong><span>ROC by split at 101 bp. The top row pools substitutions. The bottom row isolates C&gt;T. The pooled Voss spectral AUROC by split was S1 0.536, S2 0.516, S3 0.541.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/epel-forest-companion-epel-forest-class-roc.png" aria-label="Open full-size figure: ROC curves by substitution class"><img src="assets/figures/epel-forest-companion-epel-forest-class-roc.png" alt="ROC curves by substitution class" width="1715" height="927" loading="lazy"></a>
+        <figcaption><strong>ROC curves by substitution class</strong><span>S3 ROC by SBS-6 class at 101 bp. Each panel gives the class sample size. The Voss spectral arm reached AUROC 0.572 on T&gt;C, its highest class score, and 0.503 on C&gt;T.</span></figcaption>
+      </figure>
+      </div>
+    </section>
+    <section class="gallery-section" id="ablation">
+      <h2>EPEL full ablation · linear fit</h2>
+      <p class="run">Run b27ee906ed85</p>
+      <h3>Pipeline figures</h3>
+      <div class="figure-grid">
+      <figure>
+        <a href="assets/figures/synthetic-F1_delta_v.png" aria-label="Open full-size figure: F1 · How far each base change moves the encoding"><img src="assets/figures/synthetic-F1_delta_v.png" alt="F1 · How far each base change moves the encoding" width="1500" height="630" loading="lazy"></a>
+        <figcaption><strong>F1 · How far each base change moves the encoding</strong><span>C to T and T to C have the smallest EIIP change. Voss and Z-curve still distinguish the two bases.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/epel-linear-F2_per_class_auprc.png" aria-label="Open full-size figure: F2 · AUPRC by substitution class"><img src="assets/figures/epel-linear-F2_per_class_auprc.png" alt="F2 · AUPRC by substitution class" width="1650" height="675" loading="lazy"></a>
+        <figcaption><strong>F2 · AUPRC by substitution class</strong><span>Compare bars within each class. The dashed line marks the positive fraction and error bars show gene-bootstrap intervals where available.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/epel-linear-F3_roc_pr.png" aria-label="Open full-size figure: F3 · Overall ROC and precision-recall curves"><img src="assets/figures/epel-linear-F3_roc_pr.png" alt="F3 · Overall ROC and precision-recall curves" width="1500" height="675" loading="lazy"></a>
+        <figcaption><strong>F3 · Overall ROC and precision-recall curves</strong><span>ROC shows how many positives are found at each false-positive rate. Precision-recall shows how precision changes as more positives are recovered.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/synthetic-F4_workflow.png" aria-label="Open full-size figure: F4 · Evaluation workflow"><img src="assets/figures/synthetic-F4_workflow.png" alt="F4 · Evaluation workflow" width="1800" height="480" loading="lazy"></a>
+        <figcaption><strong>F4 · Evaluation workflow</strong><span>The split and leakage audit precede the label lock. Held-out rankings feed the metrics, intervals and verdict.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/epel-linear-F5_reliability.png" aria-label="Open full-size figure: F5 · Reliability of the scores"><img src="assets/figures/epel-linear-F5_reliability.png" alt="F5 · Reliability of the scores" width="720" height="675" loading="lazy"></a>
+        <figcaption><strong>F5 · Reliability of the scores</strong><span>Each point compares mean score with observed positive fraction in a bin. The diagonal marks perfect agreement.</span></figcaption>
+      </figure>
+      </div>
+      <h3>Companion plots</h3>
+      <div class="figure-grid">
+      <figure>
+        <a href="assets/figures/ablation-companion-epel-ablation-slice-heatmap.png" aria-label="Open full-size figure: AUPRC heatmap by evaluation slice"><img src="assets/figures/ablation-companion-epel-ablation-slice-heatmap.png" alt="AUPRC heatmap by evaluation slice" width="1400" height="1645" loading="lazy"></a>
+        <figcaption><strong>AUPRC heatmap by evaluation slice</strong><span>Each cell gives held-out S3 AUPRC at 101 bp for one arm and evaluation slice. C_sbs96 led overall at 0.654.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/ablation-companion-epel-ablation-class-heatmap.png" aria-label="Open full-size figure: AUPRC heatmap by substitution class"><img src="assets/figures/ablation-companion-epel-ablation-class-heatmap.png" alt="AUPRC heatmap by substitution class" width="1400" height="1645" loading="lazy"></a>
+        <figcaption><strong>AUPRC heatmap by substitution class</strong><span>Each cell gives held-out S3 AUPRC at 101 bp for one feature set and substitution class. Compare feature sets within each column because prevalence varies by class.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/ablation-companion-epel-ablation-split-roc.png" aria-label="Open full-size figure: ROC curves by split"><img src="assets/figures/ablation-companion-epel-ablation-split-roc.png" alt="ROC curves by split" width="1715" height="927" loading="lazy"></a>
+        <figcaption><strong>ROC curves by split</strong><span>ROC by split at 101 bp. The top row pools substitutions. The bottom row isolates C&gt;T. The pooled Voss spectral AUROC by split was S1 0.565, S2 0.550, S3 0.565, S4 0.633.</span></figcaption>
+      </figure>
+      <figure>
+        <a href="assets/figures/epel-linear-companion-epel-logistic-class-roc.png" aria-label="Open full-size figure: ROC curves by substitution class"><img src="assets/figures/epel-linear-companion-epel-logistic-class-roc.png" alt="ROC curves by substitution class" width="1715" height="927" loading="lazy"></a>
+        <figcaption><strong>ROC curves by substitution class</strong><span>S3 ROC by SBS-6 class at 101 bp. Each panel gives the class sample size. The Voss spectral arm reached AUROC 0.600 on T&gt;C, its highest class score, and 0.507 on C&gt;T.</span></figcaption>
+      </figure>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap"><a href="index.html">When EIIP Goes Blind</a><span>Group No. 06</span></div></footer>
+</body>
+</html>

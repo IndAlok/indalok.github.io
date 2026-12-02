@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Group No. 06 tests whether DNA spectral features improve the ranking of recurrent synonymous variants.">
+  <title>When EIIP Goes Blind</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="wordmark" href="index.html" aria-current="page">When EIIP Goes Blind</a>
+    <nav aria-label="Main navigation">
+      <a href="#findings">Findings</a><a href="#methods">Methods</a><a href="figures.html">Figures</a><a href="#materials">Report &amp; team</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Group No. 06 · Research showcase</p>
+        <h1>When EIIP<br>Goes Blind</h1>
+        <p class="lede">Can DNA spectral features improve how we rank recurrent synonymous variants when C and T look almost the same to EIIP?</p>
+        <div class="actions"><a class="button" href="#findings">Read the findings</a><a class="button secondary" href="figures.html">Browse all figures</a></div>
+      </div>
+      <div class="signal">
+        <p class="eyebrow">The EIIP blind spot</p>
+        <div class="bases" aria-label="C, 0.1340. T, 0.1335.">
+          <div><strong>C</strong><span>0.1340</span></div>
+          <div><strong>T</strong><span>0.1335</span></div>
+        </div>
+        <p class="difference">Absolute difference <strong>0.0005</strong></p>
+        <p>A C to T change barely moves the EIIP signal. Voss and Z-curve give those bases distinct representations.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap" id="findings">
+    <p class="eyebrow">Findings</p>
+    <h2>A synthetic success.<br>An inconclusive real-data test.</h2>
+    <p class="intro">The synthetic labels carry a planted signal. The EPEL labels use COSMIC recurrence as a proxy, with at least seven observations for positives and one for negatives. AUPRC is the area under the precision-recall curve. Higher values indicate better ranking on the same evaluation set.</p>
+    <div class="results">
+      <article>
+        <p class="status success">SUCCESS-1</p><h3>Synthetic MVP</h3>
+        <p class="number">0.8547</p><p class="measure">S3 AUPRC · S_voss · 101 bp</p>
+        <p>The preset Voss comparison passed with gene-grouped evaluation and a positive confirmation on S2.</p>
+        <a href="figures.html#synthetic">Synthetic figures</a>
+      </article>
+      <article>
+        <p class="status">INCONCLUSIVE</p><h3>EPEL MVP · linear fit</h3>
+        <p class="number">0.6543</p><p class="measure">S3 AUPRC · C_sbs96 · 101 bp</p>
+        <p>The substitution-context baseline led. PC1 gained +0.0055 AUPRC with a 95% interval of [−0.0021, +0.0125].</p>
+        <a href="figures.html#epel-linear">EPEL linear figures</a>
+      </article>
+      <article>
+        <p class="status neutral">NOT EVALUABLE</p><h3>EPEL MVP · forest fit</h3>
+        <p class="number">0.6540</p><p class="measure">S3 AUPRC · SB_voss · 101 bp</p>
+        <p>Exploratory PC1 gained +0.0199 with a 95% interval of [+0.0089, +0.0306]. The S2 estimate was −0.0004. The preset verdict uses the linear fit.</p>
+        <a href="figures.html#epel-forest">EPEL forest figures</a>
+      </article>
+      <article>
+        <p class="status">INCONCLUSIVE</p><h3>EPEL full ablation · linear fit</h3>
+        <p class="number">3,600</p><p class="measure">Metric rows · 30 feature sets · 3 windows</p>
+        <p>C_sbs96 led overall on S3 at 51, 101 and 201 bp with AUPRC of 0.6536, 0.6543 and 0.6537, respectively.</p>
+        <a href="figures.html#ablation">Full ablation figures</a>
+      </article>
+    </div>
+    <aside class="note"><strong>Full forest ablation pending.</strong> All three Kaggle Version 2 runs were still running at the last recorded check, 11:45 IST on 2 December 2026.</aside>
+  </section>
+  <section class="section band" id="methods">
+    <div class="wrap">
+      <p class="eyebrow">Methods</p><h2>From a base change to a ranking</h2>
+      <p class="intro">A synonymous variant changes a DNA base while keeping the encoded amino acid. We compare reference and changed windows on the coding strand. The main window is 101 base pairs. The full ablation also tests 51 and 201 base pairs.</p>
+      <div class="encodings">
+        <article><h3>EIIP</h3><p>One numeric value per base. A = 0.1260, C = 0.1340, G = 0.0806 and T = 0.1335.</p></article>
+        <article><h3>Voss</h3><p>Four indicator tracks. Each track marks the positions of one base.</p></article>
+        <article><h3>Z-curve</h3><p>Three tracks contrast base groups by purine or pyrimidine, amino or keto, and weak or strong hydrogen bonding.</p></article>
+      </div>
+      <p>We used a Fourier transform to measure changes in period-3 power and signal-to-noise ratio. Baselines include the mutation site and local reference power, positional encodings, one-hot sequence features and the SBS96 substitution context. PC1 measures the contribution of spectral features by comparing combined Voss features with the Voss baseline.</p>
+      <div class="method-grid">
+        <div><h3>Evaluation splits</h3>
+          <dl class="splits">
+            <dt>S1</dt><dd>Published training and test lists.</dd>
+            <dt>S2</dt><dd>Published split after removing test variants with gene groups in training.</dd>
+            <dt>S3</dt><dd>Five gene-grouped folds. Held-out predictions are pooled for the main comparison.</dd>
+            <dt>S4</dt><dd>Chromosomes 1 to 18 for training and 21, 22 and X for testing, with shared gene groups removed. Chromosomes 19 and 20 are excluded.</dd>
+          </dl>
+          <p>S2 through S4 require zero shared gene groups, overlapping 201-bp windows and duplicate 101-bp reference windows. Confidence intervals use 2,000 gene-block resamples.</p>
+        </div>
+        <div><h3>Why these two fits?</h3>
+          <p><strong>L2 logistic regression</strong> provides a simple, interpretable linear baseline. It uses balanced class weights, L-BFGS, up to 2,000 iterations and a tolerance of 0.0001. The regularization grid is C = 0.01, 0.1, 1 or 10.</p>
+          <p><strong>Random forest</strong> checks whether nonlinear interactions change the result. It uses 500 trees, class weights balanced within each bootstrap sample, depth of 8, 16 or unlimited, and minimum leaf size of 1 or 5.</p>
+          <p>Both tune settings on gene-grouped inner folds drawn from training. The forest results are exploratory.</p>
+        </div>
+      </div>
+      <details><summary>Read the preset verdict rules</summary>
+        <ul>
+          <li><strong>SUCCESS-1.</strong> PC1 has a positive S3 interval and a positive S2 estimate. The upper bound for PC1A, the comparison against site features, reaches zero or higher.</li>
+          <li><strong>SUCCESS-2.</strong> A spectral comparison against spectral EIIP or the site baseline has a positive S3 C&gt;T interval with at least 30 variants and a positive related S2 contrast. Site-baseline comparisons are confirmed against spectral EIIP on S2.</li>
+          <li><strong>PARTIAL SUCCESS.</strong> On C&gt;T, spectral EIIP is at most 0.05 above prevalence or trails the best alternative by at least 0.05. The alternative's interval sits above prevalence and the slice has at least 30 variants.</li>
+          <li><strong>HONEST NEGATIVE.</strong> All exploratory PC5 intervals cover zero and all their absolute estimates are at most 0.02.</li>
+          <li><strong>INCONCLUSIVE.</strong> None of the preset patterns applies. <strong>NOT EVALUABLE</strong> applies when the required fit or comparisons are missing.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+  <section class="section wrap" id="corrections">
+    <p class="eyebrow">Section 8</p><h2>Corrections and open items</h2>
+    <details><summary>Review the changes</summary>
+      <ul class="checklist">
+        <li><strong>Fixed.</strong> Replaced the unverified citation with Cadet et al.'s iSAR paper.</li>
+        <li><strong>Fixed.</strong> Filed the public-release decision and recorded that publication came first.</li>
+        <li><strong>Fixed.</strong> Restored scripts, tests, documentation and the EPEL parser sample.</li>
+        <li><strong>Fixed.</strong> Reissued the completed runs with 2,000 bootstrap resamples.</li>
+        <li><strong>Fixed.</strong> Pinned the code and verified the synthetic verdict on the recorded commit.</li>
+        <li><strong>Fixed for MVP.</strong> Ran the EPEL forest and added matched EPEL and epSMic score comparisons. Other external tools have documented input requirements.</li>
+        <li><strong>Documented.</strong> Explained the fill-weighted S3 fold assignment and why it differs from the locked cost.</li>
+        <li><strong>Fixed.</strong> Removed the unused S4 validation definition. Tuning uses inner training folds.</li>
+        <li><strong>Fixed.</strong> Enforced zero overlap and duplicate windows in gene-disjoint splits.</li>
+        <li><strong>Fixed.</strong> Added the three PC8 confirmations to the MVP configuration.</li>
+        <li><strong>Documented.</strong> Explained the synthetic codon-phase skew from synonymous changes in sense codons.</li>
+        <li><strong>Fixed.</strong> Corrected the synthetic label header.</li>
+        <li><strong>Fixed in the methods and verdict.</strong> Standardized the term HONEST NEGATIVE.</li>
+        <li><strong>Fixed.</strong> Identified PC5 as exploratory in the verdict.</li>
+        <li><strong>Fixed.</strong> Described the SUCCESS-2 confirmation contrast used on S2.</li>
+        <li><strong>Fixed.</strong> Added pinned reference checksums and integrity checks.</li>
+        <li><strong>Documented.</strong> Added retraining instructions for demo weights.</li>
+        <li><strong>Fixed.</strong> Documented the privacy exit code, surfaced scoring warnings, made seed and root handling explicit, and separated exclusions from retained flags.</li>
+        <li><strong>Settings prepared.</strong> Repository description, topics and website instructions are documented.</li>
+        <li><strong>Open.</strong> The full forest ablation is running in three Kaggle chunks.</li>
+      </ul>
+    </details>
+  </section>
+  <section class="section conclusion">
+    <div class="wrap">
+      <p class="eyebrow">Conclusion</p><h2>The encoding gap is measurable.<br>The EPEL benefit remains uncertain.</h2>
+      <p class="intro">Voss and Z-curve preserve a base change that EIIP nearly hides. The planted synthetic signal shows the pipeline can recover a known effect. In EPEL, the main comparison and the C&gt;T tests did not establish a consistent improvement over the specified baselines. These results describe ranking under recurrence-based labels.</p>
+    </div>
+  </section>
+  <section class="section wrap" id="materials">
+    <p class="eyebrow">Group No. 06</p><h2>Report and team</h2>
+    <div class="method-grid">
+      <div>
+        <h3>Project materials</h3>
+        <ul class="materials">
+          <li><a href="assets/project-report.pdf">PDF companion report</a> <span>43 pages</span></li>
+          <li><a href="#presentation">PowerPoint presentation</a></li>
+        </ul>
+        <p id="presentation">The 30-slide PowerPoint was delivered separately to the project owner. The owner can share the original file.</p>
+      </div>
+      <div>
+        <h3>Project team</h3>
+        <dl class="team">
+          <dt>Alok Kumar Mishra</dt><dd>24BEC009</dd>
+          <dt>Harshal Paranjiya</dt><dd>24BEC045</dd>
+          <dt>Anshuman Singh</dt><dd>24BEC011</dd>
+          <dt>Anuj</dt><dd>24BEC012</dd>
+          <dt>Manas Mandloi</dt><dd>24BEC071</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a href="index.html">When EIIP Goes Blind</a><span>Group No. 06</span></div></footer>
+</body>
+</html>
