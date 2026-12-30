@@ -10,7 +10,6 @@
   font: 100%/1.6 system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 body { margin: 0; color: var(--ink); background: var(--paper); }
 a { color: var(--accent); text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: .15em; }
