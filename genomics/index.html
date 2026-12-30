@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dataset demonstration — When EIIP Goes Blind</title>
 <style>
-  :root { --navy:#0b2a4a; --navy2:#103c63; --teal:#2a9d8f; --tealDk:#207a6e; --ink:#1c2733; --mut:#54687a; --bg:#eef3f7; --line:#d5dee6; --soft:#f2f7fa; }
+  :root { --navy:#132129; --navy2:#253c47; --teal:#aa350e; --tealDk:#972e08; --ink:#1c2733; --mut:#54687a; --bg:#faf9f4; --line:#d5dee6; --soft:#f3f1e9; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:"Segoe UI", Carlito, Calibri, Arial, sans-serif; background:var(--bg); color:var(--ink); }
   .wrap { max-width:920px; margin:0 auto; }
   header { background:var(--navy); color:#fff; padding:32px 20px 24px; }
-  header h1 { font-size:25px; line-height:1.3; margin:0 0 8px; }
+  header h1 { font-size:clamp(1.75rem,4vw,2.7rem); line-height:1.3; margin:0 0 8px; }
   header p { margin:0; color:#bcd2e4; font-size:15.5px; }
-  header .proj { color:#7fd1c0; font-weight:700; margin-top:10px; font-size:15px; }
+  header .proj { color:#ffb396; font-weight:700; margin-top:10px; font-size:15px; }
   .stats { display:flex; flex-wrap:wrap; gap:10px; padding:16px 20px 2px; }
   .stat { background:var(--navy2); color:#fff; border-radius:8px; padding:10px 14px; flex:1 1 140px; }
   .stat b { display:block; font-size:20px; }
   .stat span { font-size:12.5px; color:#bcd2e4; }
   main { padding:16px 20px 6px; }
-  .card { background:#fff; border:1px solid var(--line); border-left:6px solid var(--teal);
-          border-radius:10px; padding:18px 20px; margin:0 0 16px; box-shadow:0 1px 3px rgba(11,42,74,.08); }
+  .card { background:#fff; border:1px solid var(--line);
+          border-radius:10px; padding:18px 20px; margin:0 0 16px; }
   .num { display:inline-block; background:var(--navy); color:#fff; font-weight:700; border-radius:50%;
          width:28px; height:28px; line-height:28px; text-align:center; font-size:15px; margin-right:10px; vertical-align:2px; }
   .card h2 { display:inline; font-size:19.5px; color:var(--navy); }
@@ -29,7 +29,7 @@
           padding:7px 13px; border-radius:6px; text-decoration:none; }
   .open:hover { background:var(--tealDk); }
   .sec { margin:13px 0 0 38px; }
-  .sec h3 { margin:0 0 4px; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--tealDk); }
+  .sec h3 { margin:0 0 4px; font-size:16px; color:var(--tealDk); }
   .sec p, .sec li { font-size:15px; line-height:1.5; }
   .sec p { margin:0; }
   .sec ul { margin:0; padding-left:18px; }
@@ -40,11 +40,13 @@
   .dl a { color:var(--tealDk); font-weight:700; text-decoration:none; }
   .dl a:hover { text-decoration:underline; }
   code { background:var(--soft); padding:1px 5px; border-radius:4px; font-size:13.5px; }
-  .note { background:#fff; border:1px solid var(--line); border-left:6px solid var(--navy); border-radius:10px; padding:16px 20px; margin:0 0 16px; }
+  .note { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 20px; margin:0 0 16px; }
   .note h2 { font-size:17px; color:var(--navy); margin:0 0 6px; }
   .note p { font-size:15px; line-height:1.5; margin:0; }
   footer { padding:4px 20px 30px; color:var(--mut); font-size:14px; line-height:1.6; }
 </style>
+<link rel="stylesheet" href="/research.css">
+<link rel="icon" href="/favicon.svg">
 </head>
 <body>
 <header>
@@ -244,6 +246,7 @@
   </div>
 </main>
 <footer>
+  <div class="wrap"><a style="color:inherit;text-decoration:underline" href="/research/">back to research</a></div>
   <div class="wrap">
     The dataset in one line: COSMIC v95 tumour counts, turned into labels by EPEL and published on GitHub, windows cut from the hg19 reference genome (UCSC), gene, strand and codon phase from GENCODE 50lift37. Total 4,824 labelled synonymous variants. Every source is public and free.
   </div>
