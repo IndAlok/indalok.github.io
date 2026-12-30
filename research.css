@@ -1,24 +1,24 @@
 @font-face {
-  font-family: Bricolage;
-  src: url(/fonts/bricolage-grotesque.woff2) format("woff2");
+  font-family: Archivo;
+  src: url(/fonts/archivo.woff2) format("woff2");
   font-weight: 200 800;
   font-display: swap;
 }
 @font-face {
-  font-family: Plex;
-  src: url(/fonts/ibm-plex-sans.woff2) format("woff2");
+  font-family: Space Grotesk;
+  src: url(/fonts/space-grotesk.woff2) format("woff2");
   font-weight: 100 700;
   font-display: swap;
 }
-body { font-family: Plex, Arial, sans-serif; overflow-wrap: anywhere }
-h1, h2, h3, .wordmark { font-family: Bricolage, Arial, sans-serif; font-weight: 660; letter-spacing: -.03em; text-wrap: balance }
+body { font-family: Space Grotesk, Arial, sans-serif; overflow-wrap: anywhere }
+h1, h2, h3, .wordmark { font-family: Archivo, Arial, sans-serif; font-weight: 660; letter-spacing: -.03em; text-wrap: balance }
 a:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
 nav a, footer a { display: inline-flex; align-items: center; min-height: 44px }
 @media (prefers-color-scheme: dark) {
-  :root { color-scheme: dark; --ink:#fbf7eb; --paper:#121d22; --bg:#121d22; --soft:#203037; --line:#41535c; --accent:#ff9875; --muted:#bccaca; --mut:#bccaca; --tealDk:#ff9875 }
+  :root { color-scheme: dark; --ink:#fbf7eb; --paper:#080d14; --bg:#080d14; --soft:#203037; --line:#41535c; --accent:#5affcd; --muted:#bccaca; --mut:#bccaca; --tealDk:#5affcd }
   .results article, figure, .card, .note { background:#19262d }
   .card h2, .card h2 a, .note h2, .say b { color:var(--ink) }
-  .skip { background:#121d22 }
+  .skip { background:#080d14 }
 }
 @media (max-width: 600px) {
   .sec, .say, .dl { margin-inline-start:0 }
