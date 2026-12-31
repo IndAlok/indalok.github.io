@@ -45,10 +45,26 @@
   .note p { font-size:15px; line-height:1.5; margin:0; }
   footer { padding:4px 20px 30px; color:var(--mut); font-size:14px; line-height:1.6; }
 </style>
+<script>
+document.documentElement.dataset.theme="dark";
+try {
+  if(localStorage.getItem("indalok-theme")==="light")document.documentElement.dataset.theme="light";
+  if(localStorage.getItem("indalok-paused")==="true")document.documentElement.toggleAttribute("data-paused",true);
+} catch {}
+</script>
 <link rel="stylesheet" href="/research.css">
+<script defer src="/archive.js"></script>
 <link rel="icon" href="/favicon.svg">
 </head>
 <body>
+<div id="archive-progress"></div>
+<div class="archive-menu wrap">
+  <a href="/" aria-label="indalok home"><img src="/favicon.svg" width="37" height="24" alt="">IndAlok</a>
+  <a href="/research/">research</a>
+  <button id="archive-motion" type="button" hidden>pause</button>
+  <button id="archive-theme" type="button" hidden>day</button>
+</div>
+<button class="archive-art post" type="button" aria-label="launch a paper plane" aria-pressed="false" hidden><span></span></button>
 <header>
   <div class="wrap">
     <h1>Prediction of cancer-driving synonymous mutations using spectral / FFT-based features</h1>

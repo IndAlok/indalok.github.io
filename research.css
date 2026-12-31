@@ -14,12 +14,6 @@ body { font-family: Space Grotesk, Arial, sans-serif; overflow-wrap: anywhere }
 h1, h2, h3, .wordmark { font-family: Archivo, Arial, sans-serif; font-weight: 660; letter-spacing: -.03em; text-wrap: balance }
 a:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
 nav a, footer a { display: inline-flex; align-items: center; min-height: 44px }
-@media (prefers-color-scheme: dark) {
-  :root { color-scheme: dark; --ink:#fbf7eb; --paper:#080d14; --bg:#080d14; --soft:#203037; --line:#41535c; --accent:#5affcd; --muted:#bccaca; --mut:#bccaca; --tealDk:#5affcd }
-  .results article, figure, .card, .note { background:#19262d }
-  .card h2, .card h2 a, .note h2, .say b { color:var(--ink) }
-  .skip { background:#080d14 }
-}
 @media (max-width: 600px) {
   .sec, .say, .dl { margin-inline-start:0 }
   .open { float:none; display:flex; width:fit-content; align-items:center; min-height:44px; margin-bottom:12px }
@@ -27,3 +21,35 @@ nav a, footer a { display: inline-flex; align-items: center; min-height: 44px }
   .masthead-inner { gap:4px }
   nav { gap:0 16px }
 }
+:root {color-scheme:dark;--ink:#f2f3ff;--paper:#0b0e1b;--bg:var(--paper);--dark:#11162b;--soft:#181d36;--line:#353c5c;--accent:#ffbd90;--muted:#bbc7da;--mut:var(--muted);--tealDk:var(--accent);--navy:#1b2140;--navy2:#282f50}
+:root[data-theme=light] {color-scheme:light;--ink:#142130;--paper:#f8f5ef;--soft:#f0e8dd;--line:#c1cacf;--accent:#923811;--muted:#435462;--tealDk:var(--accent)}
+body {background:var(--paper);color:var(--ink)}
+.results article, figure, .card, .note,.skip { background:var(--paper) }
+.card h2, .card h2 a, .note h2, .say b {color:var(--ink)}
+a.open:hover {background:#802701}
+.hero,.conclusion,body > header:not(.masthead) {background:linear-gradient(118deg,#10132a,#26274c)}
+.signal {background:#191e37;border-color:#666da0}
+.bases div {background:#34395d}
+.archive-menu {display:flex;align-items:center;gap:clamp(8px,2vw,22px);padding:8px 0;font-size:.95rem}
+.archive-menu a:first-child {font:700 1.28rem Archivo,sans-serif;margin-right:auto;gap:8px}
+.archive-menu a {display:inline-flex;align-items:center;text-decoration:none;min-height:44px;color:var(--ink)}
+.archive-menu button {font:inherit;min-height:44px;cursor:pointer;border:none;color:var(--accent);padding:0;background:none}
+[data-theme=light] .archive-menu img {filter:brightness(.5)}
+.archive-art {position:relative;overflow:hidden;width:100%;height:clamp(92px,15vw,240px);border:none;cursor:pointer;padding:0;vertical-align:middle;background:var(--paper)}
+.archive-art:before {content:"";position:absolute;inset:0 -14px;background:url(/images/night.png) 50% 62% / cover no-repeat;image-rendering:pixelated;transform:translateX(var(--pan,0px));transition:transform .42s ease-out,scale 1s}
+[data-theme=light] .archive-art:before {background-image:url(/images/day.png)}
+.lens:before {background-position:50% 72%;transform-origin:74% 65%}
+.lens[aria-pressed=true]:before {scale:2.5}
+.tram:after {content:"";position:absolute;height:2px;width:105%;background:#12182c;left:0;top:33%;transform:rotate(3deg)}
+.tram span {position:absolute;width:44px;height:32px;left:20%;top:calc(33% - 1.57vw + 12px);background:repeating-linear-gradient(90deg,#ffe8a5 0 7px,#10152a 8px 10px);border:5px solid #111830;border-bottom:10px solid #bd5348;border-radius:6px;transition:transform 3.6s ease-in-out}
+.tram span:before {content:"";width:4px;height:16px;position:absolute;top:-18px;left:15px;background:#10172b}
+.tram[aria-pressed=true] span {transform:translate(54vw,2.83vw)}
+.post span {position:absolute;top:60%;left:15%;width:40px;height:27px;background:#fff9ee;clip-path:polygon(0 10%,100% 0,22% 100%,34% 53%);transition:transform 2s cubic-bezier(.25,.55,.46,1)}
+.post[aria-pressed=true] span {transform:translate(65vw,-6vw) rotate(14deg)}
+#archive-progress {height:3px;position:fixed;inset:0 0 auto;background:var(--accent);transform-origin:left;z-index:3}
+button:focus-visible {outline:3px solid var(--accent);outline-offset:-3px}
+@media(max-width:970px){.archive-menu {width:calc(100% - 2rem)}}
+@media(max-width:390px){.archive-menu {font-size:.86rem}.archive-menu a:first-child{font-size:1rem}.archive-menu img{display:none}}
+[data-paused] *,[data-paused] *:before {transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before {transition:none!important}}
+@media print {.archive-art,.archive-menu,#archive-progress{display:none}}

@@ -6,11 +6,27 @@
   <meta name="description" content="Group No. 06 tests whether DNA spectral features improve the ranking of recurrent synonymous variants.">
   <title>When EIIP Goes Blind</title>
   <link rel="stylesheet" href="styles.css">
+<script>
+document.documentElement.dataset.theme="dark";
+try {
+  if(localStorage.getItem("indalok-theme")==="light")document.documentElement.dataset.theme="light";
+  if(localStorage.getItem("indalok-paused")==="true")document.documentElement.toggleAttribute("data-paused",true);
+} catch {}
+</script>
 <link rel="stylesheet" href="/research.css">
+<script defer src="/archive.js"></script>
 <link rel="icon" href="/favicon.svg">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div id="archive-progress"></div>
+<div class="archive-menu wrap">
+  <a href="/" aria-label="indalok home"><img src="/favicon.svg" width="37" height="24" alt="">IndAlok</a>
+  <a href="/research/">research</a>
+  <button id="archive-motion" type="button" hidden>pause</button>
+  <button id="archive-theme" type="button" hidden>day</button>
+</div>
+<button class="archive-art tram" type="button" aria-label="send a cable car across the valley" aria-pressed="false" hidden><span></span></button>
 <header class="masthead">
   <div class="wrap masthead-inner">
     <a class="wordmark" href="index.html" aria-current="page">When EIIP Goes Blind</a>
