@@ -53,3 +53,14 @@ button:focus-visible {outline:3px solid var(--accent);outline-offset:-3px}
 [data-paused] *,[data-paused] *:before {transition:none!important}
 @media(prefers-reduced-motion:reduce){*,*:before {transition:none!important}}
 @media print {.archive-art,.archive-menu,#archive-progress{display:none}}
+
+[data-theme=light] :is(.hero,.conclusion,body > header:not(.masthead)) {
+  background:linear-gradient(125deg,#faf6ee,#eae5db);
+  color:var(--ink);
+}
+[data-theme=light] :is(.hero .eyebrow,.conclusion .eyebrow,header .proj) {color:var(--accent)}
+[data-theme=light] :is(.hero .lede,.conclusion .intro,.signal p:last-child,header p,.stat span) {color:var(--muted)}
+[data-theme=light] :is(.signal,.stat) {background:#fffaf1;color:var(--ink);border:1px solid #cabdab}
+[data-theme=light] .bases div {background:var(--soft)}
+[data-theme=light] .button {color:white;background:var(--accent);border-color:var(--accent)}
+[data-theme=light] .button.secondary {background:transparent;color:var(--accent)}
